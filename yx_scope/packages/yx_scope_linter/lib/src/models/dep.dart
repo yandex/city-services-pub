@@ -37,7 +37,7 @@ abstract class BaseScopeDeclaration {
 
   BaseScopeDeclaration({required this.node});
 
-  DartType get type => node.declaredElement!.thisType;
+  DartType get type => node.declaredFragment!.element.thisType;
 
   addDep(DepDeclaration dep) => deps[dep.name] = dep;
   addModule(ModuleDeclaration module) => modules[module.name] = module;

@@ -41,7 +41,7 @@ class _ParseDependenciesForDepVisitor extends GeneralizingAstVisitor<Future> {
     }
 
     // Handle scope container references
-    if (baseScopeContainerType.isAssignableFromType(type)) {
+    if (baseScopeContainerType.isAssignableFromClassType(type)) {
       if (_curScope is ModuleDeclaration) {
         final moduleParent = (_curScope as ModuleDeclaration).parent;
         if (type == moduleParent.type) {
@@ -51,7 +51,7 @@ class _ParseDependenciesForDepVisitor extends GeneralizingAstVisitor<Future> {
     }
 
     // Handle module references - update current scope context
-    if (scopeModuleType.isAssignableFromType(type)) {
+    if (scopeModuleType.isAssignableFromClassType(type)) {
       final curScope = _curScope.modules[node.name];
       if (curScope != null) {
         _curScope = curScope;
@@ -59,31 +59,24 @@ class _ParseDependenciesForDepVisitor extends GeneralizingAstVisitor<Future> {
     }
 
     // Handle method calls that return dependency types
-    if (node.staticElement is MethodElement) {
-      final methodElement = node.staticElement as MethodElement;
-
+    final methodElement = node.element;
+    if (methodElement is MethodElement2) {
       if (anyDepValueTypes.isExactlyType(methodElement.returnType)) {
         return;
       }
 
       // Verify the method is in the same library as the current scope
-      final element = node.staticElement;
-      final library = element?.library;
-      final scopeLibrary = _curScope.node.declaredElement?.library;
-
-      if (element == null || library == null || scopeLibrary == null) {
-        return;
-      }
-
-      if (library != scopeLibrary) {
+      final library = _curScope.node.declaredFragment?.element.library2;
+      if (library == null || library != methodElement.library2) {
         return;
       }
 
       // Process the method declaration to find nested dependencies
       final result = (await library.session
-          .getResolvedLibraryByElement(library)) as ResolvedLibraryResult;
-      final methodDeclaration =
-          result.getElementDeclaration(element)!.node as MethodDeclaration;
+          .getResolvedLibraryByElement2(library)) as ResolvedLibraryResult;
+      final methodDeclaration = result
+          .getElementDeclaration2(methodElement.firstFragment)!
+          .node as MethodDeclaration;
 
       await _ParseDependenciesForDepVisitor(_curScope, dep)
           .visitMethodDeclaration(methodDeclaration);
@@ -92,7 +85,7 @@ class _ParseDependenciesForDepVisitor extends GeneralizingAstVisitor<Future> {
     }
 
     // Handle direct dependency references
-    if (anyDepValueTypes.isAssignableFromType(type)) {
+    if (anyDepValueTypes.isAssignableFromClassType(type)) {
       final foundDep = _curScope.deps[node.name];
       if (foundDep != null && dep != null) {
         dep!.addDep(foundDep);

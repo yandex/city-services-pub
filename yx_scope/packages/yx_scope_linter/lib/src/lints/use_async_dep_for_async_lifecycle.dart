@@ -1,5 +1,5 @@
 import 'package:analyzer/dart/ast/ast.dart';
-import 'package:analyzer/dart/element/element.dart';
+import 'package:analyzer/dart/element/element2.dart';
 import 'package:analyzer/dart/element/type.dart';
 import 'package:analyzer/error/error.dart' hide LintCode;
 import 'package:analyzer/error/listener.dart';
@@ -43,8 +43,8 @@ class UseAsyncDepForAsyncLifecycle extends YXScopeLintRule {
               .first;
           final depClass = (methodInvocation.staticType as InterfaceType)
               .typeArguments
-              .map((e) => e.element)
-              .whereType<ClassElement>()
+              .map((e) => e.element3)
+              .whereType<ClassElement2>()
               .first;
           final implementsAsyncLifecycle =
               asyncLifecycleType.isAssignableFromType(depClass.thisType);

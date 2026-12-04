@@ -31,7 +31,7 @@ class _ParseInitializeQueueVisitor extends SimpleAstVisitor<void> {
     }
 
     // Handle module references - update current scope context
-    if (scopeModuleType.isAssignableFromType(type)) {
+    if (scopeModuleType.isAssignableFromClassType(type)) {
       final curScope = _curScope.modules[node.name];
       if (curScope != null) {
         _curScope = curScope;
@@ -39,7 +39,7 @@ class _ParseInitializeQueueVisitor extends SimpleAstVisitor<void> {
     }
 
     // Handle dependency references - add to initialization queue
-    if (anyDepValueTypes.isAssignableFromType(type)) {
+    if (anyDepValueTypes.isAssignableFromClassType(type)) {
       final dep = _curScope.deps[node.name];
       if (dep != null) {
         scope.addDepToQueue(dep);
@@ -51,7 +51,8 @@ class _ParseInitializeQueueVisitor extends SimpleAstVisitor<void> {
   @override
   void visitMethodDeclaration(MethodDeclaration node) {
     // Only process the initializeQueue method
-    if (node.declaredElement?.name != MethodNames.initializeQueue) {
+    if (node.declaredFragment?.element.lookupName !=
+        MethodNames.initializeQueue) {
       return;
     }
     // Process the method body to find dependencies

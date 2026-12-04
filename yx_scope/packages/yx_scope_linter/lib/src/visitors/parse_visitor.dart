@@ -12,7 +12,7 @@ class _ParseVisitor extends SimpleAstVisitor<Future> {
 
   @override
   Future visitClassDeclaration(ClassDeclaration node) async {
-    final element = node.declaredElement;
+    final element = node.declaredFragment?.element;
     if (element == null) {
       return;
     }

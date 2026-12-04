@@ -25,6 +25,10 @@ Long story short:
     custom_lint:
     yx_scope_linter:
   ```
+
+  Version 0.3 supports analyzer 7 and 8. Projects pinned to analyzer 6 can
+  continue using version 0.2.0.
+
 - Enable `custom_lint`'s plugin in your `analysis_options.yaml`:
 
   ```yaml

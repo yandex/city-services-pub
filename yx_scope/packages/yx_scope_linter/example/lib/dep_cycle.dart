@@ -135,3 +135,16 @@ class SomeScopeModule extends ScopeModule<SomeScope> {
 
   SomeDep6 _createSome6Dep() => SomeDep6(some5Dep.get);
 }
+
+mixin StringDep implements Dep<String> {}
+
+class ScopeWithExternalDep extends ScopeContainer {
+  final StringDep externalDep;
+
+  ScopeWithExternalDep(this.externalDep);
+
+  late final valueDep = dep(() => _read(externalDep));
+
+  // The parameter shadows the field. Reading it does not create a cycle.
+  String _read(StringDep valueDep) => valueDep.get;
+}

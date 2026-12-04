@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         # Check the packages against the most recent previous minor version
-        flutter-version: [3.38.4, 3.35.7, 3.32.8, 3.29.3, 3.27.3, 3.24.5]
+        flutter-version: [3.38.4, 3.35.7, 3.32.8, 3.29.3, 3.27.3]
         package:
           - yx_scope/packages/yx_scope
           - yx_scope/packages/yx_scope_flutter
@@ -84,4 +84,4 @@ jobs:
 
       - name: Verify custom_lint
         working-directory: yx_scope/packages/yx_scope_linter/example
-        run: dart run custom_lint --watch
+        run: dart run custom_lint

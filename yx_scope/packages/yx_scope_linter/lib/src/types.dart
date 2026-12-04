@@ -1,3 +1,5 @@
+import 'package:analyzer/dart/element/element2.dart';
+import 'package:analyzer/dart/element/type.dart';
 import 'package:custom_lint_builder/custom_lint_builder.dart';
 
 const baseScopeContainerType = TypeChecker.fromName(
@@ -38,3 +40,13 @@ const scopeModuleType = TypeChecker.fromName(
   'ScopeModule',
   packageName: 'yx_scope',
 );
+
+extension ClassTypeChecker on TypeChecker {
+  // custom_lint 0.7 follows supertypes only for classes. Version 0.8 also
+  // follows them for enums, mixins and extension types.
+  bool isAssignableFromClassType(DartType type) {
+    final element = type.element3;
+    return isExactlyType(type) ||
+        (element is ClassElement2 && element.allSupertypes.any(isExactlyType));
+  }
+}

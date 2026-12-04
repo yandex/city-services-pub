@@ -1,3 +1,8 @@
+## 0.3.0
+
+* Support analyzer 7 and 8. The minimum Dart SDK remains 3.6.
+* Projects using analyzer 6 can stay on version 0.2.0.
+
 ## 0.2.0 - 2025.12.16
 
 * custom_lint ^0.6.8 -> ^0.7.0;

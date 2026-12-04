@@ -17,7 +17,7 @@ class _ParseScopeDeclaration extends SimpleAstVisitor<Future> {
 
   @override
   Future visitVariableDeclaration(VariableDeclaration node) async {
-    final element = node.declaredElement;
+    final element = node.declaredFragment?.element;
     if (element == null) {
       return;
     }
@@ -35,7 +35,7 @@ class _ParseScopeDeclaration extends SimpleAstVisitor<Future> {
     }
 
     // Handle scope module references
-    if (scopeModuleType.isAssignableFromType(element.type)) {
+    if (scopeModuleType.isAssignableFromClassType(element.type)) {
       await Future.wait(node.childEntities
           .whereType<AstNode>()
           .map((e) async => e.accept(this)));
@@ -45,18 +45,18 @@ class _ParseScopeDeclaration extends SimpleAstVisitor<Future> {
   @override
   Future visitInstanceCreationExpression(
       InstanceCreationExpression node) async {
-    final library = node.constructorName.type.element?.library;
+    final element = node.constructorName.type.element2;
+    final library = element?.library2;
     if (library == null) {
       return;
     }
 
     // Resolve the module declaration from its library
-    final result = (await library.session.getResolvedLibraryByElement(library))
+    final result = (await library.session.getResolvedLibraryByElement2(library))
         as ResolvedLibraryResult;
 
     final moduleNode = result
-        .getElementDeclaration(
-            node.constructorName.type.element as ClassElement)!
+        .getElementDeclaration2((element as ClassElement2).firstFragment)!
         .node as ClassDeclaration;
 
     // Create and register the module declaration

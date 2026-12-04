@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:analyzer/dart/analysis/results.dart';
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
-import 'package:analyzer/dart/element/element.dart';
+import 'package:analyzer/dart/element/element2.dart';
 import 'package:yx_scope_linter/src/names.dart';
 
 import 'models/dep.dart';
@@ -29,7 +29,7 @@ class ResolvedYXScopeResult {
     for (final unit in units) {
       /// Skip generated files during parsing
       const generatedExtensions = {'.freezed.dart', '.g.dart'};
-      final shortName = unit.declaredElement?.source.shortName ?? '';
+      final shortName = unit.declaredFragment?.source.shortName ?? '';
       if (generatedExtensions.any(shortName.endsWith)) {
         continue;
       }
@@ -41,10 +41,11 @@ class ResolvedYXScopeResult {
 
   /// Units contain resolved data that can be used to extract ClassDeclaration
   /// from [element]
-  ClassDeclaration? classDeclarationByElement(Element element) {
+  ClassDeclaration? classDeclarationByElement(Element2 element) {
     for (final unit in units) {
       final declarations = unit.declarations
-          .where((declaration) => declaration.declaredElement == element)
+          .where(
+              (declaration) => declaration.declaredFragment?.element == element)
           .whereType<ClassDeclaration>();
       if (declarations.isEmpty) {
         return null;

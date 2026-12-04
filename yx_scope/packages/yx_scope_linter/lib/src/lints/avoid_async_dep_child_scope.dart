@@ -1,5 +1,5 @@
 import 'package:analyzer/dart/ast/ast.dart';
-import 'package:analyzer/dart/element/element.dart';
+import 'package:analyzer/dart/element/element2.dart';
 import 'package:analyzer/dart/element/type.dart';
 import 'package:analyzer/error/error.dart' hide LintCode;
 import 'package:analyzer/error/listener.dart';
@@ -35,13 +35,15 @@ class AvoidChildScopeInInitializeQueue extends YXScopeLintRule {
             .first;
         final depClass = (methodInvocation.staticType as InterfaceType)
             .typeArguments
-            .map((e) => e.element)
-            .whereType<ClassElement>()
+            .map((e) => e.element3)
+            .whereType<ClassElement2>()
             .first;
-        final isScopeHolder = childScopeHolderValueType.isSuperOf(depClass);
+        final isScopeHolder =
+            childScopeHolderValueType.isSuperTypeOf(depClass.thisType);
         final isScopeContainer =
-            scopeContainerValueType.isAssignableFrom(depClass);
-        final isAsyncLifecycle = asyncLifecycleType.isAssignableFrom(depClass);
+            scopeContainerValueType.isAssignableFromType(depClass.thisType);
+        final isAsyncLifecycle =
+            asyncLifecycleType.isAssignableFromType(depClass.thisType);
         if (dep.isAsync &&
             (isScopeHolder || (isScopeContainer && isAsyncLifecycle))) {
           reporter.atToken(
