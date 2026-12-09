@@ -5,6 +5,7 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:yx_navigation/yx_navigation.dart';
 import 'package:yx_navigation_flutter/yx_navigation_flutter.dart';
 
+import '../catalog_back_dispatcher_scope.dart';
 import '../quick_start/01 - profile - flutter-first-scenario/profile_navigation_schema.dart';
 import 'common/simple_page.dart';
 import 'common/tab_page.dart';
@@ -292,6 +293,6 @@ class _DriverAppWithTabsAppState extends State<DriverAppWithTabsApp> {
           ),
         ),
         debugShowCheckedModeBanner: false,
-        routerConfig: config,
+        routerConfig: CatalogBackDispatcherScope.configure(context, config),
       );
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:yx_navigation_flutter/yx_navigation_flutter.dart';
 
+import '../../catalog_back_dispatcher_scope.dart';
 import 'profile_navigation_schema.dart';
 
 /// Entry point for the driver-profile navigation demo.
@@ -55,7 +56,7 @@ class _ProfileAppState extends State<ProfileApp> {
           ),
         ),
         debugShowCheckedModeBanner: false,
-        routerConfig: config,
+        routerConfig: CatalogBackDispatcherScope.configure(context, config),
       );
 
   @override

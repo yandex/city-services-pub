@@ -5,6 +5,7 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:yx_navigation/yx_navigation.dart';
 import 'package:yx_navigation_flutter/yx_navigation_flutter.dart';
 
+import '../catalog_back_dispatcher_scope.dart';
 import 'common/simple_page.dart';
 
 /// Example 1: Basic declaration with RouteBuilder.widget.
@@ -155,6 +156,6 @@ class _BasicWidgetDeclarationAppState extends State<BasicWidgetDeclarationApp> {
           ),
         ),
         debugShowCheckedModeBanner: false,
-        routerConfig: config,
+        routerConfig: CatalogBackDispatcherScope.configure(context, config),
       );
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:yx_navigation_flutter/yx_navigation_flutter.dart';
 
+import '../../catalog_back_dispatcher_scope.dart';
 import 'driver_navigation_schema.dart';
 
 /// Entry point for the RouteDeclaration.scheme demo with the driver app.
@@ -50,7 +51,7 @@ class _DriverAppState extends State<DriverApp> {
 
   @override
   Widget build(BuildContext context) => MaterialApp.router(
-        routerConfig: config,
+        routerConfig: CatalogBackDispatcherScope.configure(context, config),
         title: 'Driver app - Schema Declaration',
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(

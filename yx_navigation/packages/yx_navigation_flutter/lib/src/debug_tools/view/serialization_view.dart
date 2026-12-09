@@ -8,9 +8,14 @@ import 'package:yx_navigation/yx_navigation.dart';
 
 import '../utils/theme.dart';
 
+typedef SerializerOption = ({
+  String label,
+  PlatformStateSerialization serializer,
+});
+
 class SerializationView extends StatefulWidget {
   final RouteNodeStateManager stateManager;
-  final List<PlatformStateSerialization> customSerializers;
+  final List<SerializerOption> customSerializers;
 
   const SerializationView({
     required this.stateManager,
@@ -23,14 +28,17 @@ class SerializationView extends StatefulWidget {
 }
 
 class _SerializationViewState extends State<SerializationView> {
-  PlatformStateSerialization serializer = const PrettyUriStateSerialization();
+  static const _builtInOptions = <SerializerOption>[
+    (label: 'Pretty URI', serializer: PrettyUriStateSerialization()),
+    (label: 'Encoded URI', serializer: UriStringStateSerialization()),
+  ];
 
-  List<PlatformStateSerialization> get _availableSerializers =>
-      <PlatformStateSerialization>[
-        const PrettyUriStateSerialization(),
-        const UriStringStateSerialization(),
-      ] +
-      widget.customSerializers;
+  SerializerOption _selected = _builtInOptions.first;
+
+  List<SerializerOption> get _options => [
+        ..._builtInOptions,
+        ...widget.customSerializers,
+      ];
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -45,7 +53,7 @@ class _SerializationViewState extends State<SerializationView> {
                 stream: widget.stateManager.stream,
                 initialData: widget.stateManager.state,
                 builder: (context, snapshot) => Text(
-                  serializer.convert(snapshot.requireData).toString(),
+                  _selected.serializer.convert(snapshot.requireData).toString(),
                   style: DebugToolsThemeUtils.monospaceTextStyle,
                 ),
               ),
@@ -54,10 +62,8 @@ class _SerializationViewState extends State<SerializationView> {
               child: ElevatedButton.icon(
                 onPressed: () => Clipboard.setData(
                   ClipboardData(
-                    text: serializer
-                        .convert(
-                          widget.stateManager.state,
-                        )
+                    text: _selected.serializer
+                        .convert(widget.stateManager.state)
                         .toString(),
                   ),
                 ),
@@ -87,24 +93,21 @@ class _SerializationViewState extends State<SerializationView> {
   }
 
   Widget _pointerPicker() => FittedBox(
-        child: DropdownButton<PlatformStateSerialization>(
-          value: serializer,
+        child: DropdownButton<SerializerOption>(
+          value: _selected,
           elevation: 0,
           alignment: Alignment.center,
           focusColor: Colors.transparent,
           underline: const SizedBox.shrink(),
-          items: _availableSerializers
-              .map(
-                (e) => DropdownMenuItem(
-                  value: e,
-                  child: Text(
-                    e.runtimeType.toString(),
-                  ),
-                ),
-              )
-              .toList(),
-          onChanged: (newSerializer) => setState(
-            () => serializer = newSerializer ?? serializer,
+          items: [
+            for (final option in _options)
+              DropdownMenuItem(
+                value: option,
+                child: Text(option.label),
+              ),
+          ],
+          onChanged: (option) => setState(
+            () => _selected = option ?? _selected,
           ),
         ),
       );
@@ -112,11 +115,11 @@ class _SerializationViewState extends State<SerializationView> {
   Widget _touchPicker() => ElevatedButton.icon(
         onPressed: () => _showTouchDialog(),
         icon: const Icon(Icons.settings),
-        label: Text(serializer.runtimeType.toString()),
+        label: Text(_selected.label),
       );
 
   void _showTouchDialog() {
-    final serializers = _availableSerializers;
+    final options = _options;
     showCupertinoModalPopup<void>(
       context: context,
       builder: (context) => Container(
@@ -135,21 +138,15 @@ class _SerializationViewState extends State<SerializationView> {
             scrollController: FixedExtentScrollController(
               initialItem: max(
                 0,
-                serializers.indexOf(serializer),
+                options.indexOf(_selected),
               ),
             ),
-            onSelectedItemChanged: (selectedItem) => setState(
-              () => serializer = serializers[selectedItem],
+            onSelectedItemChanged: (index) => setState(
+              () => _selected = options[index],
             ),
-            children: serializers
-                .map(
-                  (serializer) => Center(
-                    child: Text(
-                      serializer.runtimeType.toString(),
-                    ),
-                  ),
-                )
-                .toList(),
+            children: [
+              for (final option in options) Center(child: Text(option.label)),
+            ],
           ),
         ),
       ),

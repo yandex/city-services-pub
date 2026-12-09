@@ -13,6 +13,7 @@ dependencies:
   flutter_web_plugins:
     sdk: flutter
   cupertino_icons: ^1.0.6
+  web: ^1.1.1
   yx_navigation: ^1.0.0
   yx_navigation_flutter: ^1.0.0
   yx_order_feature:

@@ -103,12 +103,13 @@ class _HistorySubViewState extends State<_HistorySubView> {
     showDialog(
       context: context,
       builder: (context) => _LogTypeFilterDialog(
-          initialLogTypes: _selectedTypes,
-          onLogTypesChanged: (logTypes) {
-            setState(() {
-              _selectedTypes = logTypes;
-            });
-          }),
+        initialLogTypes: _selectedTypes,
+        onLogTypesChanged: (logTypes) {
+          setState(() {
+            _selectedTypes = logTypes;
+          });
+        },
+      ),
     );
   }
 

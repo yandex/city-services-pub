@@ -5,6 +5,7 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:yx_navigation/yx_navigation.dart';
 import 'package:yx_navigation_flutter/yx_navigation_flutter.dart';
 
+import '../catalog_back_dispatcher_scope.dart';
 import 'common/tab_page.dart';
 
 /// Example 4: Tabs with RouteDeclaration.routeBuilder + RouteBuilder.indexed.
@@ -257,6 +258,6 @@ class _TabsBuilderDeclarationAppState extends State<TabsBuilderDeclarationApp> {
           ),
         ),
         debugShowCheckedModeBanner: false,
-        routerConfig: config,
+        routerConfig: CatalogBackDispatcherScope.configure(context, config),
       );
 }

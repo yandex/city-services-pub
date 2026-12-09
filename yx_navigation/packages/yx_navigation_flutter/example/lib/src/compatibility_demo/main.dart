@@ -39,6 +39,7 @@ import 'package:flutter/material.dart';
 import 'package:yx_navigation_flutter/yx_navigation_flutter.dart';
 import 'package:yx_navigation_flutter/yx_navigation_flutter_compatibility.dart';
 
+import '../catalog_back_dispatcher_scope.dart';
 import 'compatibility_observers.dart';
 import 'navigation_schema.dart';
 
@@ -120,7 +121,7 @@ class _CompatibilityDemoAppState extends State<CompatibilityDemoApp> {
             ),
           ),
           debugShowCheckedModeBanner: false,
-          routerConfig: config,
+          routerConfig: CatalogBackDispatcherScope.configure(context, config),
         ),
       );
 

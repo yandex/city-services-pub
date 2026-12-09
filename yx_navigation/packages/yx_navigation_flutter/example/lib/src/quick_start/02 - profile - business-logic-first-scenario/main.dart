@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:yx_navigation_flutter/yx_navigation_flutter.dart';
 
+import '../../catalog_back_dispatcher_scope.dart';
 import 'dependencies.dart';
 import 'profile_navigation_schema.dart';
 
@@ -11,7 +12,11 @@ import 'profile_navigation_schema.dart';
 void main() {
   // Configure URL strategy for the web target.
   setUrlStrategy(PathUrlStrategy(BrowserPlatformLocation(), true));
+  runApp(buildExample());
+}
 
+/// Builds the same standalone demo for the example catalog.
+Widget buildExample() {
   // Build dependencies. ProfileNavigationInteractor already owns a
   // RouteNodeStateManager seeded with the initial state.
   final dependencies = Dependencies();
@@ -19,11 +24,9 @@ void main() {
   // Demo: navigation is callable before MaterialApp is even constructed.
   _demonstrateBusinessLogicNavigation(dependencies);
 
-  runApp(
-    DependenciesScope(
-      dependencies: dependencies,
-      child: const ProfileApp(),
-    ),
+  return DependenciesScope(
+    dependencies: dependencies,
+    child: const ProfileApp(),
   );
 }
 
@@ -119,7 +122,7 @@ class _ProfileAppState extends State<ProfileApp> {
           ),
         ),
         debugShowCheckedModeBanner: false,
-        routerConfig: config,
+        routerConfig: CatalogBackDispatcherScope.configure(context, config),
       );
 
   @override

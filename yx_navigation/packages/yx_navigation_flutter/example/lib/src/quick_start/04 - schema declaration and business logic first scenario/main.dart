@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:yx_navigation_flutter/yx_navigation_flutter.dart';
 
+import '../../catalog_back_dispatcher_scope.dart';
 import 'driver_app_dependencies.dart';
 import 'driver_navigation_schema.dart';
 
@@ -18,7 +19,11 @@ import 'driver_navigation_schema.dart';
 void main() {
   // Configure URL strategy for the web target.
   setUrlStrategy(PathUrlStrategy(BrowserPlatformLocation(), true));
+  runApp(buildExample());
+}
 
+/// Builds the same standalone demo for the example catalog.
+Widget buildExample() {
   // Build dependencies:
   // - DriverNavigationInteractor backed by the root RouteNodeStateManager
   // - A profile-scoped NavigationController targeting a subtree of the state
@@ -27,11 +32,9 @@ void main() {
   // Demo: navigation is callable before MaterialApp is built.
   _demonstrateBusinessLogicNavigation(dependencies);
 
-  runApp(
-    DriverAppDependenciesScope(
-      dependencies: dependencies,
-      child: const DriverApp(),
-    ),
+  return DriverAppDependenciesScope(
+    dependencies: dependencies,
+    child: const DriverApp(),
   );
 }
 
@@ -115,7 +118,7 @@ class _DriverAppState extends State<DriverApp> {
   @override
   Widget build(BuildContext context) => MaterialApp.router(
         title: 'DriverApp - Schema Declaration + Business Logic First',
-        routerConfig: config,
+        routerConfig: CatalogBackDispatcherScope.configure(context, config),
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(
             seedColor: Colors.deepPurple,

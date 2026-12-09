@@ -6,6 +6,7 @@ import 'package:yx_navigation/yx_navigation.dart';
 import 'package:yx_navigation_flutter/yx_navigation_flutter.dart';
 
 // Reuse the profile schema from the quick-start examples.
+import '../catalog_back_dispatcher_scope.dart';
 import '../quick_start/01 - profile - flutter-first-scenario/profile_navigation_schema.dart';
 import 'common/simple_page.dart';
 
@@ -218,6 +219,6 @@ class _NestedSchemaAppState extends State<NestedSchemaApp> {
           ),
         ),
         debugShowCheckedModeBanner: false,
-        routerConfig: config,
+        routerConfig: CatalogBackDispatcherScope.configure(context, config),
       );
 }

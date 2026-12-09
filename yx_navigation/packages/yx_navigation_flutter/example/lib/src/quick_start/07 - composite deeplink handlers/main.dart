@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:yx_navigation_flutter/yx_navigation_flutter.dart';
 
+import '../../catalog_back_dispatcher_scope.dart';
 import 'app_navigation_schema.dart';
 import 'handlers/analytics_deeplink_handler.dart';
 import 'handlers/order_v1_deeplink_handler.dart';
@@ -119,7 +120,7 @@ class _CompositeDeeplinkDemoState extends State<CompositeDeeplinkDemo> {
           useMaterial3: true,
         ),
         debugShowCheckedModeBanner: false,
-        routerConfig: _config,
+        routerConfig: CatalogBackDispatcherScope.configure(context, _config),
       );
 
   @override

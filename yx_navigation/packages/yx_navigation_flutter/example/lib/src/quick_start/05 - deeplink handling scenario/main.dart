@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:yx_navigation_flutter/yx_navigation_flutter.dart';
 
+import '../../catalog_back_dispatcher_scope.dart';
 import 'app_deeplink_handler.dart';
 import 'app_deeplink_handler_observer.dart';
 import 'driver_navigation_schema.dart';
@@ -85,7 +86,7 @@ class _DeeplinkDemoAppState extends State<DeeplinkDemoApp> {
           ),
         ),
         debugShowCheckedModeBanner: false,
-        routerConfig: _config,
+        routerConfig: CatalogBackDispatcherScope.configure(context, _config),
       );
 
   @override

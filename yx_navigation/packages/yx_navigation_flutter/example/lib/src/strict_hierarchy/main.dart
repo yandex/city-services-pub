@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:yx_navigation/yx_navigation.dart';
 import 'package:yx_navigation_flutter/yx_navigation_flutter.dart';
 
+import '../catalog_back_dispatcher_scope.dart';
 import 'feature_a/feature_a_schema.dart';
 import 'feature_b/feature_b_schema.dart';
 import 'host_routes.dart';
@@ -48,7 +49,7 @@ class _StrictHierarchyExampleAppState extends State<StrictHierarchyExampleApp> {
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           useMaterial3: true,
         ),
-        routerConfig: config,
+        routerConfig: CatalogBackDispatcherScope.configure(context, config),
       );
 
   @override

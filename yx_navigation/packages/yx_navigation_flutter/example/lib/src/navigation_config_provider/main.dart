@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:yx_navigation_flutter/yx_navigation_flutter.dart';
 
+import '../catalog_back_dispatcher_scope.dart';
 import 'demo_configurations.dart';
 import 'host_app_schema.dart';
 
@@ -54,7 +55,8 @@ class _NavigationConfigProviderDemoAppState
                 useMaterial3: true,
               ),
               debugShowCheckedModeBanner: false,
-              routerConfig: _config,
+              routerConfig:
+                  CatalogBackDispatcherScope.configure(context, _config),
             ),
           ),
         ),
