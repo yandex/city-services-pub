@@ -1,0 +1,5 @@
+dependency_overrides:
+  yx_binder:
+    path: ../../yx_binder
+  yx_binder_flutter:
+    path: ..

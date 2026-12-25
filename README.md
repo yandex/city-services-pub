@@ -8,7 +8,7 @@ Each library contains its own documentation and usage examples. Please refer to 
 
 ## Agent skills
 
-Three of the libraries ship an [Agent Skill](https://agentskills.io/specification) inside the
+Some of the libraries ship an [Agent Skill](https://agentskills.io/specification) inside the
 package, so an
 AI coding agent learns the API from the package the project actually depends on. Install them with
 the [Dart skills CLI](https://dart.dev/ai/package-skills):
@@ -22,6 +22,8 @@ fvm dart run skills@ get --agent <claude|codex|cursor|copilot|cline|opencode|ant
 | `yx-scope-fundamentals` | [yx_scope](yx_scope) |
 | `yx-state-fundamentals` | [yx_state](yx_state) |
 | `yx-navigation-fundamentals` | [yx_navigation](yx_navigation) |
+| `yx-binder-fundamentals` | [yx_binder](yx_binder/packages/yx_binder) |
+| `yx-binder-flutter-fundamentals` | [yx_binder_flutter](yx_binder/packages/yx_binder_flutter) |
 
 On top of them, [yx_architecture](yx_architecture) holds the canon of using the three together -
 layers, the Data-Domain boundary, the ViewModel contract, embeddable feature modules - plus three

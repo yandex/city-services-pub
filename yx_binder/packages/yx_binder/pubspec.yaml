@@ -1,0 +1,20 @@
+name: yx_binder
+description: "One object per input: created when the input appears, shared by inputs with the same id, disposed when no input needs it anymore."
+version: 2.0.0
+repository: https://github.com/yandex/city-services-pub/tree/main/yx_binder/packages/yx_binder
+issue_tracker: https://github.com/yandex/city-services-pub/issues
+topics:
+  - yx-binder
+  - lifecycle
+  - dependency-injection
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  meta: ^1.8.0
+  collection: ^1.18.0
+
+dev_dependencies:
+  test: ^1.16.0
+  lints: ^2.0.1

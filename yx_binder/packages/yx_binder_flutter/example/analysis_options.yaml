@@ -1,0 +1,8 @@
+formatter:
+  trailing_commas: preserve
+
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    - require_trailing_commas
