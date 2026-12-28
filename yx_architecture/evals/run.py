@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Run the eval cases with all four skills loaded at once.
+"""Run the eval cases with all the skills loaded at once.
 
 `claude plugin eval` loads exactly one plugin into the sandbox, and a plugin may
-only reference files inside its own directory. The three package skills live in
+only reference files inside its own directory. The package skills live in
 the packages, so this script assembles a throwaway bundle - this plugin plus the
-three package skills - and points the eval runner at it. Results are copied back
+package skills - and points the eval runner at it. Results are copied back
 into evals/results/.
 
 Every argument is passed through, so the usual flags work:
@@ -26,6 +26,8 @@ PACKAGE_SKILLS = [
     OPENSOURCE / "yx_scope/packages/yx_scope/skills/yx-scope-fundamentals",
     OPENSOURCE / "yx_state/packages/yx_state/skills/yx-state-fundamentals",
     OPENSOURCE / "yx_navigation/packages/yx_navigation/skills/yx-navigation-fundamentals",
+    OPENSOURCE / "yx_binder/packages/yx_binder/skills/yx-binder-fundamentals",
+    OPENSOURCE / "yx_binder/packages/yx_binder_flutter/skills/yx-binder-flutter-fundamentals",
 ]
 
 

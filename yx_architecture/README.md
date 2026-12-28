@@ -17,7 +17,8 @@ second question:
 - **The Data-Domain boundary rules** - Easy, Medium and Hard, with the trade-off of each stated
   explicitly, so the choice is deliberate rather than accidental.
 - **The embeddable module contracts** - what a feature package exposes to its host and what it must
-  never expose, with a nine-item review checklist.
+  never expose, with a nine-item review checklist and a separate one for a module that is open
+  several times at once.
 - **Antipattern catalogs** - 12 entries for the layers and the shape of a feature, 12 for the
   ViewModel layer. An agent can check code against them instead of guessing. The catalogs for the
   packages themselves live in the package skills, see below.
@@ -26,7 +27,7 @@ second question:
 
 ## Install
 
-Start with the packages. Each of the three ships its own skill next to its code, so the agent learns
+Start with the packages. Each of them ships its own skill next to its code, so the agent learns
 the API from the package it is actually using:
 
 ```
@@ -36,7 +37,8 @@ fvm dart run skills@ get --agent <claude|codex|cursor|copilot|cline|opencode|ant
 That is the [Dart skills CLI](https://dart.dev/ai/package-skills)
 ([announcement](https://dart.dev/blog/skills-cli-1-0-bundle-and-distribute-ai-agent-skills-for-your-packages)),
 version 1.0 or newer. It scans direct dependencies only, so `yx_scope`, `yx_state` and
-`yx_navigation` have to be in `pubspec.yaml`, not just their `_flutter` counterparts.
+`yx_navigation` have to be in `pubspec.yaml`, not just their `_flutter` counterparts. If a feature uses
+the parameterized facade, list both `yx_binder` and `yx_binder_flutter`: each ships its own skill.
 
 Then add this canon on top:
 
@@ -61,7 +63,8 @@ stack. Its references are grouped by topic under `skills/yx-architecture/referen
 - `architecture/` - layers, entities, Data-Domain boundaries, the recipe for a new feature, the
   antipattern catalog
 - `view_model/` - the ViewModel contract and recipes
-- `feature_facade/` - contracts of an embeddable module
+- `feature_facade/` - contracts of an embeddable module, the simple case and the one with a scope per
+  screen on `yx_binder`
 - `procedures/` - the three larger jobs: review, new feature, feature facade
 
 The full topic-to-file index is in `SKILL.md`.
@@ -76,6 +79,11 @@ package and installed only when the project actually uses it:
 | `yx-scope-fundamentals` | `yx_scope` | containers, holders, deps, scope versus ScopeModule, async dependencies, 10 antipatterns |
 | `yx-state-fundamentals` | `yx_state` | StateManager, handle and emit, strategies, cancellation, 10 antipatterns |
 | `yx-navigation-fundamentals` | `yx_navigation` | the route tree, guards, deep links, Business Logic First, 9 antipatterns |
+| `yx-binder-fundamentals` | `yx_binder` | one object per input: bindings, resolvers, the queue, manual and auto binders |
+| `yx-binder-flutter-fundamentals` | `yx_binder_flutter` | the widgets that bind on mount and unbind on unmount, 10 antipatterns |
+
+The last two matter only for the parameterized feature facade, the one part of the canon that uses
+`yx_binder`.
 
 ### The commands
 
@@ -109,9 +117,9 @@ The canon adds no runtime code and no base classes. A ViewModel is a plain Dart 
 python3 evals/run.py
 ```
 
-Fifteen behaviour cases across all seven skills of the stack - the canon, its three commands and
-the three package skills. The script builds a temporary bundle that contains
-this plugin plus the three package skills and hands it to `claude plugin eval`, so a case is judged
+Sixteen behaviour cases across all nine skills of the stack - the canon, its three commands and
+the five package skills. The script builds a temporary bundle that contains
+this plugin plus the five package skills and hands it to `claude plugin eval`, so a case is judged
 with the same set of skills a real project has. Read `evals/README.md` before interpreting the
 numbers: what matters is the delta between the run with the skills and the run without them.
 
@@ -122,12 +130,14 @@ numbers: what matters is the delta between the run with the skills and the run w
 | [yx_scope](https://pub.dev/packages/yx_scope) / [yx_scope_flutter](https://pub.dev/packages/yx_scope_flutter) | dependency injection without code generation |
 | [yx_state](https://pub.dev/packages/yx_state) / [yx_state_flutter](https://pub.dev/packages/yx_state_flutter) | state management |
 | [yx_navigation](https://pub.dev/packages/yx_navigation) / [yx_navigation_flutter](https://pub.dev/packages/yx_navigation_flutter) | declarative navigation over a route tree |
+| [yx_binder](https://pub.dev/packages/yx_binder) / [yx_binder_flutter](https://pub.dev/packages/yx_binder_flutter) | one object per input, for features open several times at once (optional) |
 
 [![Pub - yx_scope](https://img.shields.io/pub/v/yx_scope)](https://pub.dev/packages/yx_scope)
 [![Pub - yx_state](https://img.shields.io/pub/v/yx_state)](https://pub.dev/packages/yx_state)
 [![Pub - yx_navigation](https://img.shields.io/pub/v/yx_navigation)](https://pub.dev/packages/yx_navigation)
+[![Pub - yx_binder](https://img.shields.io/pub/v/yx_binder)](https://pub.dev/packages/yx_binder)
 
-This canon describes how the three are used together.
+This canon describes how they are used together.
 
 ## Contributing
 

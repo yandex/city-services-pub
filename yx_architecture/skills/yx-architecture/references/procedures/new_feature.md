@@ -18,7 +18,9 @@ The three questions come from `../../SKILL.md`. Answer each one explicitly and s
    Take Hard only for a large or long-lived feature; take Easy only for a prototype, and state
    explicitly that it is a compromise.
 2. **Is this an embeddable module?** Read `../feature_facade/overview.md` if the feature is a
-   separate package, several teams share the app, or it is a common module.
+   separate package, several teams share the app, or it is a common module. Add
+   `../feature_facade/yx_binder.md` if each open screen needs dependencies of its own: built from its
+   parameter, or separate for several screens open at once.
 3. **A separate scope, a ScopeModule, or neither?** The test is whether the group of dependencies
    has start and end conditions of its own; for the full rule load the `yx-scope-fundamentals` skill
    and read its `references/overview.md`; if that skill is not installed, say so and suggest

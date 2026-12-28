@@ -34,6 +34,7 @@
         "yx-scope",
         "yx-state",
         "yx-navigation",
+        "yx-binder",
         "yandex",
         "claude-code",
         "codex",

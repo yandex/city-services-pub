@@ -9,7 +9,7 @@ only where its absence changes the answer, and keep it to one line.
 ## Reading budget
 
 The `yx-architecture` skill sets a budget of two reference files per answer. **A review deliberately
-exceeds it.** The antipattern catalogs are spread over five files in four different skills, and
+exceeds it.** The antipattern catalogs are spread over several files in different skills, and
 reading only two of them means silently skipping most of the checks. Read every catalog that applies
 to the target.
 
@@ -20,7 +20,7 @@ Always:
 - `../architecture/recipes.md` - the antipattern catalog (12 entries) and the note on accessing a
   StateManager directly.
 
-Then, depending on what the target actually contains. Three of the catalogs live in the skills that
+Then, depending on what the target actually contains. Some of the catalogs live in the skills that
 ship with the packages themselves; load such a skill through the Skill tool before using its
 catalog:
 
@@ -31,6 +31,9 @@ catalog:
 | `RouteNode`, `RouterSchema`, `RouteDeclaration`, `push(`, `pop(` | the `yx-navigation-fundamentals` skill, `references/recipes.md` (9 antipatterns) |
 | a class implementing `StateReadable` in `presentation/`, a view object, a ViewModel | `../view_model/recipes.md` (12 antipatterns) |
 | a path that looks like `*_feature` | `../feature_facade/overview.md` (the review and migration checklist) |
+| a `*_feature` where each open screen has dependencies of its own, with a binder or by hand | `../feature_facade/yx_binder.md` (the checklist and 10 typical mistakes) |
+| `YxAutoBinder`, `YxManualBinder`, `YxBinding` | the `yx-binder-fundamentals` skill, `references/recipes.md` (8 antipatterns) |
+| `YxAutoBinderBuilder`, `YxAutoBinderProvider` | the `yx-binder-flutter-fundamentals` skill, `references/recipes.md` (10 antipatterns) |
 
 **When a package skill is not installed**, its catalog is unavailable - do not guess its contents
 from memory. Review what you can, and name the missing catalog in the Checked line of the output

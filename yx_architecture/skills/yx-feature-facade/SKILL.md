@@ -1,6 +1,6 @@
 ---
 name: yx-feature-facade
-description: Design or audit an embeddable feature module - the InputDeps, OutputDeps and WidgetFactory contracts, the internal scope, and the wiring into the host.
+description: Design or audit an embeddable feature module - the InputDeps, OutputDeps and WidgetFactory contracts, a parameterized facade on yx_binder, the internal scope, and the wiring into the host.
 argument-hint: "[path to the feature package; empty means design a new one]"
 allowed-tools: Read, Glob, Grep, Skill
 user-invocable: true

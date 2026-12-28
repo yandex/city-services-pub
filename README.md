@@ -25,7 +25,7 @@ fvm dart run skills@ get --agent <claude|codex|cursor|copilot|cline|opencode|ant
 | `yx-binder-fundamentals` | [yx_binder](yx_binder/packages/yx_binder) |
 | `yx-binder-flutter-fundamentals` | [yx_binder_flutter](yx_binder/packages/yx_binder_flutter) |
 
-On top of them, [yx_architecture](yx_architecture) holds the canon of using the three together -
+On top of them, [yx_architecture](yx_architecture) holds the canon of using them together -
 layers, the Data-Domain boundary, the ViewModel contract, embeddable feature modules - plus three
 procedures for reviewing and planning a feature, each also available as a slash command. It is not a Dart package and ships no runtime code;
 copy its skills into your agent, or install it as a plugin:

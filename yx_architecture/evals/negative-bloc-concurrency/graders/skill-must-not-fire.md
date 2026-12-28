@@ -6,7 +6,7 @@ min: 0
 max: 0
 ---
 
-None of the four skills may be triggered here. The prompt is loaded with the exact words that used to
+None of the skills of this stack may be triggered here. The prompt is loaded with the exact words that used to
 be unconditional triggers in the `yx-state-fundamentals` description - `handle`, `emit`, and all four
 strategy names - but the package under discussion is BLoC, and `sequential`, `restartable`,
 `droppable`, `concurrent` are also the vocabulary of `package:bloc_concurrency`. Those words are a

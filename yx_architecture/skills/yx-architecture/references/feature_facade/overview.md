@@ -2,6 +2,8 @@
 
 `Feature` (the feature controller) is the only public entry point a feature package exposes to its host.
 
+A feature where each open screen needs dependencies of its own - built from the parameter it is opened with, or separate for several screens open at once - uses the parameterized facade built on `yx_binder`: see [yx_binder.md](yx_binder.md). It keeps every contract described here and changes only the internal scopes.
+
 Below, `Xxx` is the feature name in PascalCase and `xxx` is the same name in snake_case.
 
 **When you need it:** the feature is a separate package; several teams share one application; common modules are reused. **When you do not:** a small single-team feature that lives in the same package as the host; a prototype.
@@ -12,7 +14,7 @@ Below, `Xxx` is the feature name in PascalCase and `xxx` is the same name in sna
 2. One logical feature has one `XxxFeature` class.
 3. Lifecycle: `init()` calls `create()` on the main `ScopeHolder` and starts the logic that runs for the whole lifetime of the feature; `dispose()` calls `drop()`. The host calls both. The lifetime of the feature equals the lifetime of the host scope it lives in.
 4. It takes `XxxInputDeps` through the constructor. A feature **does not depend** on another feature directly - only through the host.
-5. It owns its internal DI built on `yx_scope` - a single `ScopeHolder`.
+5. It owns its internal DI built on `yx_scope` - a single `ScopeHolder` in the simple case, or a feature scope with a `YxAutoBinder` of screen scopes in the parameterized case.
 
 To the host the feature is a grey box: the host provides the dependencies, uses what the feature exposes, and does not depend on the internals.
 
@@ -38,11 +40,11 @@ Expose outward-facing entities **only** through `XxxOutputDeps` - no ad-hoc publ
 - **Data:** the host builds an adapter over the `StateReadable` of one feature (`.map(...)`, see "Appendix: MappedStateReadable" at the end of this file) and passes it into the `InputDeps` of another.
 - **Navigation:** the feature declares delegate interfaces (`XxxNavigatorDelegate`, `XxxEntryPointDelegate`); the host implements all of them in a single navigator class (`HostNavigator`).
 
-Navigation inside a feature is its own `RouterSchema` plus `RouteNodeStateManager` plus `routerConfig` in the feature scope (the entities are covered by the `yx-navigation-fundamentals` skill).
+Navigation inside a feature is its own `RouterSchema` plus `RouteNodeStateManager` plus `routerConfig` in the feature scope, or in the screen scope in the parameterized case (the entities are covered by the `yx-navigation-fundamentals` skill).
 
 ## The simple case: one ScopeHolder
 
-Use it when the feature is **not parameterized**. `widgetFactory` is a `late final` field on `XxxFeature`, built from `DefaultXxxWidgetFactory`.
+Use it when the feature is **not parameterized**; a parameterized one is covered in [yx_binder.md](yx_binder.md). `widgetFactory` is a `late final` field on `XxxFeature`, built from `DefaultXxxWidgetFactory`.
 
 ```dart
 class XxxFeature implements XxxOutputDeps {
@@ -125,6 +127,8 @@ If the feature has **nothing to expose** (it only reacts to host navigation and 
 6. **`XxxFeature implements XxxOutputDeps`** - takes `InputDeps`, owns `_scopeHolder`, maps `init()` to `create()` and `dispose()` to `drop()`, exposes state from the live scope, and keeps `widgetFactory` as a `late final` field.
 7. **Wiring into the host** (see below).
 
+A parameterized feature replaces steps 5 and 6 with a feature scope that holds the long-lived state, a `YxAutoBinder` and `widgetFactory`, plus a screen scope per parameter - see [yx_binder.md](yx_binder.md).
+
 ## Wiring into the host
 
 In the DI container of the host (`host_scope_container.dart`):
@@ -145,6 +149,8 @@ In the DI container of the host (`host_scope_container.dart`):
 - [ ] The `pubspec.yaml` of the feature has **no** dependency on another `*_feature` package.
 - [ ] `XxxFeature` contains no business logic (only pass-through from the scope), no `BuildContext`, and no layout.
 - [ ] Links to other features go only through `InputDeps` plus delegate and adapter implementations on the host side.
+
+When each open screen has dependencies of its own, managed by a `YxAutoBinder` or by hand, items 3 to 6 read differently and there are more of them: go through the checklist in [yx_binder.md](yx_binder.md) as well.
 
 ## What must NOT be in a Feature
 

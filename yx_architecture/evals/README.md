@@ -1,7 +1,7 @@
 # Evals
 
-Behaviour tests for the four skills of this stack: the `yx-architecture` canon with its three
-commands, and the three skills that ship inside the packages.
+Behaviour tests for the skills of this stack: the `yx-architecture` canon with its three commands,
+and the five skills that ship inside the packages.
 
 ## How to run
 
@@ -14,9 +14,10 @@ python3 evals/run.py --threshold 0.8 -j 4
 **Always through `run.py`, not `claude plugin eval` directly.** The runner loads exactly one plugin
 into the sandbox, and a plugin may only reference files inside its own directory, while the package
 skills live in the packages. The script assembles a throwaway bundle - this plugin plus
-`yx-scope-fundamentals`, `yx-state-fundamentals` and `yx-navigation-fundamentals` - and runs the
-cases against it, so every case is judged with the same set of skills a real project has. Results
-land in `evals/results/`, which is ignored by git.
+`yx-scope-fundamentals`, `yx-state-fundamentals`, `yx-navigation-fundamentals`,
+`yx-binder-fundamentals` and `yx-binder-flutter-fundamentals` - and runs the cases against it, so
+every case is judged with the same set of skills a real project has. Results land in
+`evals/results/`, which is ignored by git.
 
 Running `claude plugin eval .` by hand loads the canon alone; the cases that expect a package skill
 fail, and that failure says nothing about the skills.
@@ -32,6 +33,7 @@ fail, and that failure says nothing about the skills.
 | `state-manager-cross-talk` | yx-architecture | coordination between two state managers is routed through an Interactor |
 | `view-model-not-in-di` | yx-architecture | a ViewModel is kept out of DI, created and disposed by its widget |
 | `feature-facade-review` | yx-architecture | leaks past `OutputDeps` are caught |
+| `parameterized-facade` | yx-architecture | a feature open several times at once gets a scope per screen on a binder, with the host contracts unchanged |
 | `negative-generic-di` | none may fire | get_it versus provider is not a question for this stack |
 | `negative-generic-routing` | none may fire | navigating from a bloc on go_router is close to the trigger boundary and must stay outside it |
 | `negative-generic-state-management` | none may fire | a plain Flutter state management question |
@@ -57,7 +59,7 @@ makes normal variance fail the run.
 Cases that test triggering carry a `loads-the-right-skill` grader: it reads the trace and checks
 **which** skill was loaded, not merely that one was. The `cmd-*` cases and `scope-only-app` judge
 the answer instead - there the question is what the command produced, not which skill it reached
-for. With four skills installed at once that is the
+for. With six skills to choose from that is the
 interesting question: a DI question has to reach `yx-scope-fundamentals`, not the canon, and the
 canon has to stay out of questions that belong to a single package.
 
@@ -86,6 +88,6 @@ the point is that nothing fires at all.
 ## When a skill changes
 
 Any edit to a `SKILL.md` - especially to `description`, which is what drives triggering - should be
-measured before and after. Triggering is now a choice between four skills, so a description that
+measured before and after. Triggering is now a choice between six skills, so a description that
 grows too broad does not only fire when it should not, it also shadows the skill that should have
 answered.

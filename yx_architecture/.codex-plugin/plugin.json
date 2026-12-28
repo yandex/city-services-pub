@@ -1,6 +1,6 @@
 {
   "name": "yx-architecture",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Architecture canon for Flutter apps built on yx_scope, yx_state and yx_navigation: layer rules, Data-Domain boundaries, the ViewModel contract, embeddable feature-facade contracts, and three review and planning procedures. The API of each package is covered by the skill that ships inside that package.",
   "author": {
     "name": "Yandex City Services",
@@ -31,6 +31,7 @@
     "yx-scope",
     "yx-state",
     "yx-navigation",
+    "yx-binder",
     "yandex",
     "claude-code",
     "codex",

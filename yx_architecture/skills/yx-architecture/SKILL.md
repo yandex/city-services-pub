@@ -13,6 +13,10 @@ package documents its own API in its own skill. This skill covers what none of t
 feature is put together out of all three, where each piece belongs, and what a module exposes to the
 application that embeds it.
 
+**yx_binder** joins the stack in one case only: an embeddable feature where each open screen needs
+dependencies of its own - built from the parameter it is opened with, or separate for several screens
+open at once. The rest of the canon does not need it.
+
 ## When to trigger
 
 **Direct triggers:** `yx_architecture`, the phrase "yx architecture", `Interactor`, `ViewModel`,
@@ -24,11 +28,13 @@ boundary".
 go_router or auto_route to this stack.
 
 **Not this skill:** how one package works on its own. Scopes and deps are `yx-scope-fundamentals`,
-handle and emit are `yx-state-fundamentals`, the route tree is `yx-navigation-fundamentals`.
+handle and emit are `yx-state-fundamentals`, the route tree is `yx-navigation-fundamentals`,
+bindings and resolvers are `yx-binder-fundamentals`, the binder widgets are
+`yx-binder-flutter-fundamentals`.
 
 ## Companion skills
 
-The three packages ship their skills inside the packages themselves. Install them into the project:
+The packages ship their skills inside the packages themselves. Install them into the project:
 
 ```
 fvm dart run skills@ get --agent <claude|codex|cursor|copilot|cline|opencode|antigravity|generic>
@@ -43,6 +49,8 @@ their `_flutter` counterparts.
 | `yx-scope-fundamentals` | containers, holders, deps, scope versus ScopeModule, async dependencies |
 | `yx-state-fundamentals` | StateManager, handle and emit, strategies, cancellation, StateBuilder |
 | `yx-navigation-fundamentals` | the RouteNode tree, guards, deep links, navigating without a BuildContext |
+| `yx-binder-fundamentals` | bindings, resolvers, the queue - only when the project uses `yx_binder` |
+| `yx-binder-flutter-fundamentals` | YxAutoBinderBuilder and the other widgets - only when the project uses `yx_binder_flutter` |
 
 **When a question is about one of those and its skill is not installed, say so and give the command
 above** instead of answering from memory - the package APIs change, and an outdated recollection of
@@ -58,7 +66,8 @@ Ask the user when the context does not make these clear:
 2. **An embeddable module?** Needed when the feature is a self-contained module with explicit
    contracts towards a host application (the host is the app the module is embedded into: multi-team
    code, reuse, common modules). Then use the feature facade. See
-   `references/feature_facade/overview.md`.
+   `references/feature_facade/overview.md`. If each open screen needs dependencies of its
+   own, it is the parameterized case: `references/feature_facade/yx_binder.md`.
 3. **A separate scope?** Introduce one only when a group of dependencies has clear start and end
    conditions that differ from the others. If the lifetime matches the parent, it is a `ScopeModule`
    instead. The rule and its examples are in the `yx-scope-fundamentals` skill.
@@ -96,6 +105,7 @@ Details are in the reference for each topic, see the index below.
 | The ViewModel contract, the view object, who creates and disposes it | `references/view_model/overview.md` |
 | ViewModel recipes, a complex screen, the emit filters | `references/view_model/recipes.md` |
 | Feature facade: InputDeps/OutputDeps, the simple case | `references/feature_facade/overview.md` |
+| Feature facade with parameters, a scope per screen, YxAutoBinder | `references/feature_facade/yx_binder.md` |
 
 ## Procedures
 
